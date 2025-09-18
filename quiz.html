@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Football Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f8f8; padding: 20px; }
+    h1 { text-align: center; }
+    .question { margin-bottom: 20px; padding: 15px; background: #fff; border-radius: 8px; box-shadow: 0 0 5px #ccc; }
+    button { padding: 10px 20px; border: none; border-radius: 5px; background: #007bff; color: white; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    #result { font-weight: bold; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>⚽ Football Quiz ⚽</h1>
+  <form id="quizForm">
+    <div class="question">
+      <p>1. When was modern football created?</p>
+      <input type="radio" name="q1" value="b"> 1863<br>
+      <input type="radio" name="q1" value="a"> 1963<br>
+      <input type="radio" name="q1" value="c"> 1763<br>
+    </div>
+
+    <div class="question">
+      <p>2. In which country did modern football start?</p>
+      <input type="radio" name="q2" value="b"> England<br>
+      <input type="radio" name="q2" value="a"> France<br>
+      <input type="radio" name="q2" value="c"> Spain<br>
+    </div>
+
+    <div class="question">
+      <p>3. What is the name of the first football association?</p>
+      <input type="radio" name="q3" value="c"> The Football Association<br>
+      <input type="radio" name="q3" value="a"> FIFA<br>
+      <input type="radio" name="q3" value="b"> UEFA<br>
+    </div>
+
+    <div class="question">
+      <p>4. What is the most important competition in football?</p>
+      <input type="radio" name="q4" value="a"> The World Cup<br>
+      <input type="radio" name="q4" value="b"> Europa League<br>
+      <input type="radio" name="q4" value="c"> Copa América<br>
+    </div>
+
+    <div class="question">
+      <p>5. How many players are there in a football team?</p>
+      <input type="radio" name="q5" value="c"> 11<br>
+      <input type="radio" name="q5" value="a"> 9<br>
+      <input type="radio" name="q5" value="b"> 10<br>
+    </div>
+
+    <div class="question">
+      <p>6. How many halves are in a football match?</p>
+      <input type="radio" name="q6" value="b"> 2<br>
+      <input type="radio" name="q6" value="a"> 1<br>
+      <input type="radio" name="q6" value="c"> 3<br>
+    </div>
+
+    <div class="question">
+      <p>7. Which card means a player must leave the field?</p>
+      <input type="radio" name="q7" value="b"> Red card<br>
+      <input type="radio" name="q7" value="a"> Yellow card<br>
+      <input type="radio" name="q7" value="c"> Blue card<br>
+    </div>
+
+    <div class="question">
+      <p>8. What do players wear on their legs for protection?</p>
+      <input type="radio" name="q8" value="a"> Shin guards<br>
+      <input type="radio" name="q8" value="b"> Gloves<br>
+      <input type="radio" name="q8" value="c"> Helmet<br>
+    </div>
+
+    <div class="question">
+      <p>9. Which action means “to kick the ball into the goal”?</p>
+      <input type="radio" name="q9" value="c"> To score<br>
+      <input type="radio" name="q9" value="a"> To dribble<br>
+      <input type="radio" name="q9" value="b"> To pass<br>
+    </div>
+
+    <div class="question">
+      <p>10. What does the referee use to stop the game?</p>
+      <input type="radio" name="q10" value="b"> A whistle<br>
+      <input type="radio" name="q10" value="a"> A flag<br>
+      <input type="radio" name="q10" value="c"> A red card<br>
+    </div>
+
+    <button type="button" onclick="checkAnswers()">Submit</button>
+  </form>
+
+  <p id="result"></p>
+
+  <script>
+    function checkAnswers() {
+      const answers = {
+        q1: "b", q2: "b", q3: "c", q4: "a", q5: "c",
+        q6: "b", q7: "b", q8: "a", q9: "c", q10: "b"
+      };
+      let score = 0;
+      for (let q in answers) {
+        const radios = document.getElementsByName(q);
+        for (let r of radios) {
+          if (r.checked && r.value === answers[q]) {
+            score++;
+          }
+        }
+      }
+      document.getElementById("result").textContent =
+        "Your score: " + score + "/10";
+    }
+  </script>
+</body>
+</html>
